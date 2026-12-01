@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f8">
+  <meta name="description" content="catdash — двухголосный стереосинтезатор с живыми секвенциями, эффектами и управлением с клавиатуры.">
+  <title>catdash — звуковые портреты</title>
+  <link rel="icon" type="image/svg+xml" href="assets/paw.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="instrument">
+    <header class="topbar">
+      <h1 class="brand" aria-label="catdash"><span class="brand-word glitch-word" data-text="catdash" aria-hidden="true">catdash</span></h1>
+      <p class="instrument-type"><span class="glitch-word" data-text="#sound / #cats" aria-hidden="true">#sound / #cats</span></p>
+      <button class="text-button" id="help-open">[ как играть ]</button>
+    </header>
+
+    <section class="console" aria-label="Синтезатор">
+      <span class="case-screw screw-tl" aria-hidden="true"></span><span class="case-screw screw-tr" aria-hidden="true"></span><span class="case-screw screw-bl" aria-hidden="true"></span><span class="case-screw screw-br" aria-hidden="true"></span>
+      <div class="transport">
+        <div class="transport-main">
+          <button id="play" class="play-button" aria-label="Запустить секвенсор"><span id="play-icon">▶</span><span id="play-label">Играть</span></button>
+          <button id="stop" class="square-button" aria-label="Остановить звук" title="Стоп">■</button>
+        </div>
+        <label class="tempo-control"><span class="control-caption">Темп</span><input id="tempo" type="number" min="40" max="200" value="108" aria-label="Темп в BPM"></label>
+        <label class="preset-control"><span class="control-caption">Звучание</span><select id="preset"><option value="orbit">Орбита</option><option value="night">После полуночи</option><option value="pulse">Импульс</option></select></label>
+        <label class="master-control"><span class="control-caption">Громкость <output id="master-value">58%</output></span><input id="master" type="range" min="0" max="85" value="58" aria-label="Общая громкость"></label>
+      </div>
+
+      <div class="voices" id="voices"></div>
+
+      <div class="scope-panel">
+        <div class="scope-header"><span><i class="status-dot" id="status-dot"></i><span id="audio-status">Готово к игре</span></span><span id="step-counter">01 — 16</span></div>
+        <canvas id="scope" aria-label="Звуковая волна"></canvas>
+      </div>
+
+
+      <section class="keyboard-panel" aria-label="Живое исполнение">
+        <div class="section-heading">
+          <h2>[ клавиши ]</h2>
+          <label class="live-voice-control"><span class="control-caption">Голос</span><select id="live-voice"><option value="1">Сигнал</option><option value="0">Основа</option></select></label>
+          <div class="octave-control"><button id="octave-down" aria-label="Октава ниже">−</button><span>Октава <output id="octave">4</output></span><button id="octave-up" aria-label="Октава выше">+</button></div>
+        </div>
+        <div class="keyboard" id="keyboard" aria-label="Музыкальная клавиатура"></div>
+      </section>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="help">
+    <button id="help-close" class="dialog-close" aria-label="Закрыть справку">×</button>
+    <h2>Как играть</h2>
+    <ul>
+      <li>Нажми «Играть». Кнопки шагов включают ноты, список под каждой меняет их высоту.</li>
+      <li>Нажми на кота, чтобы услышать голос. «Тембр» меняет звук и форму портрета. «Эхо» добавляет повторения.</li>
+      <li>Играй на клавишах мышью или кнопками A W S E D F T G Y H U J K.</li>
+      <li>Пробел — запуск и пауза. Esc — остановить весь звук.</li>
+    </ul>
+  </dialog>
+</body>
+</html>

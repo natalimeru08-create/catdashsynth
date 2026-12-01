@@ -1,0 +1,7 @@
+Mode: built-in image_gen image edit.
+Input: assets/cat-portrait.png
+Output: assets/cat-black.png
+Transparent background: true
+
+Final prompt:
+Edit this supplied low-poly cat portrait for the second voice of a music synthesizer. Change the fur to rich coal black / very dark charcoal across the whole face and ears; remove all cream and white fur patches. Preserve the exact low-poly geometry, angular cutout silhouette, face proportions, oversized pointed ears, camera angle, blurred early-2000s game-texture style, sleepy expression and placement. Keep the face readable against the transparent background with subtle charcoal and cool gray facet highlights, not a featureless black silhouette. Give the existing eyes tiny muted pale gold irises and subtle glints so the eyes remain visible in black fur; preserve eye shape and gaze. Tiny gray-pink nose. Actual transparent background, no cast shadow outside the head. No collar, no body, no text, no props, no circles, no watermark. Change only the fur coloration and the minimum eye highlight needed for legibility; do not make a new pose or a polished modern 3D render.
