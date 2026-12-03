@@ -41,6 +41,7 @@ input[type=range]:active::-webkit-slider-thumb { cursor: grabbing; }
 .play-button:hover { background: #49424f; }
 .play-button.is-playing { background: #e6deeb; color: #28252f; border-color: #bfb4c8; }
 #play-icon { font-size: 12px; width: 12px; }
+#play-label { white-space: nowrap; }
 #play-label::before { content: '[ '; }
 #play-label::after { content: ' ]'; }
 .square-button { height: 48px; width: 44px; border: 1px solid var(--line); background: none; font-size: 13px; }
@@ -238,4 +239,8 @@ dialog li { font-size: 17px; line-height: 1.5; margin: 14px 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .portrait-motion { transform: none; }
+}
+
+@media (max-width: 640px) {
+  .play-button { gap: 6px; padding: 0 6px; font-size: 15px; }
 }
